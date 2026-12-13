@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus OSINT Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER DENGAN INFO USER -->
+    <div class="hud-header">
+      <div style="display: flex; align-items: center;">
+          <span class="status-dot"></span>
+          <span class="status-text">SYSTEM ONLINE</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; font-size: 13px;">
+          <span style="color: var(--text-main);">Welcome, <b style="color: var(--neon-green);">{{ username }}</b></span>
+          {% if session.get('role') == 'admin' %}
+            <a href="/admin" style="color: var(--neon-cyan); text-decoration: none; font-weight: bold;">[ Admin ]</a>
+          {% endif %}
+          <a href="/logout" style="color: var(--neon-red); text-decoration: none; font-weight: bold;">[ Logout ]</a>
+      </div>
+    </div>
+
+    <div class="logo">
+      <h1>NEXUS</h1>
+      <p>// CYBER INTELLIGENCE DASHBOARD //</p>
+    </div>
+
+    <div class="main-category">
+      <div class="cat-btn active-osint" id="btn-osint" onclick="switchCategory('osint')">OSINT</div>
+      <div class="cat-btn" id="btn-exploit" onclick="switchCategory('exploit')">EXPLOIT</div>
+    </div>
+
+    <div class="tabs" id="tabsContainer">
+      <!-- OSINT -->
+      <div class="tab-btn active-osint" data-cat="osint" onclick="switchTab('username', this)">USERNAME</div>
+      <div class="tab-btn" data-cat="osint" onclick="switchTab('email', this)">EMAIL LEAK</div>
+      <div class="tab-btn" data-cat="osint" onclick="switchTab('phone', this)">DOXING NOMOR HP</div>
+      <div class="tab-btn" data-cat="osint" onclick="switchTab('plat', this)">PLAT NOMOR</div>
+      <div class="tab-btn" data-cat="osint" onclick="switchTab('ip', this)">TRACK IP</div>
+      <div class="tab-btn" data-cat="osint" onclick="switchTab('geo', this)">GEO-INTEL</div>
+      <div class="tab-btn" data-cat="osint" onclick="switchTab('exif', this)">EXIF FOTO</div>
+      
+      <!-- EXPLOIT -->
+      <div class="tab-btn" data-cat="exploit" onclick="switchTab('domain', this)">DOMAIN INFO</div>
+      <div class="tab-btn" data-cat="exploit" onclick="switchTab('subdomain', this)">SUBDOMAIN</div>
+      <div class="tab-btn" data-cat="exploit" onclick="switchTab('dirbuster', this)">DIR BUSTER</div>
+      <div class="tab-btn" data-cat="exploit" onclick="switchTab('darkweb', this)">DARK WEB</div>
+      <div class="tab-btn" data-cat="exploit" onclick="switchTab('leakdb', this)">DUMB DB</div>
+      <div class="tab-btn" data-cat="exploit" onclick="switchTab('xss', this)">XSS INJECT</div>
+      <div class="tab-btn" data-cat="exploit" onclick="switchTab('sqli', this)">SQLI BLADE</div>
+      <div class="tab-btn" data-cat="exploit" onclick="switchTab('ddos', this)">VORTEX FLOOD</div>
+    </div>
+
+    <div class="result-panel">
+      <div class="panel-header">
+        <span id="panelTitle">USERNAME CHECKER</span>
+        <span id="statusLabel">IDLE</span>
+      </div>
+      
+      <div class="panel-body">
+        <div id="inputContainer" style="margin-bottom: 15px;">
+          <div class="input-group" id="textInputGroup">
+            <span class="icon" id="inputIcon">@</span>
+            <input type="text" id="inputField" placeholder="Masukkan Username Target">
+          </div>
+
+          <div class="select-group" id="ddosSelectGroup" style="display:none;">
+            <label for="layerSelect">PILIH LAYER SERANGAN:</label>
+            <select id="layerSelect">
+              <option value="HTTP_GET">Layer 7: HTTP GET Flood</option>
+              <option value="HTTP_POST">Layer 7: HTTP POST Flood</option>
+              <option value="SLOWLORIS">Layer 7: Slowloris</option>
+              <option value="TCP_SYN">Layer 4: TCP SYN Flood</option>
+            </select>
+          </div>
+          
+          <div class="file-upload-wrapper" id="fileInputGroup" style="display:none;">
+             <input type="file" id="fileField" accept="image/*">
+          </div>
+
+          <button class="btn-cepat" onclick="executeSearch()">MULAI SCAN</button>
+        </div>
+
+        <button class="btn-copy" id="btnCopy" style="display:none;" onclick="copyResult()">📋 SALIN HASIL</button>
+
+        <div id="resultBody">
+          <p class="placeholder-text">Menunggu input target...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
